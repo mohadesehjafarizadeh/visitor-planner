@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>پلنر شناسنامه مشتري و سوابق ويزيت</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --green-dark: #074736;
+            --green-mid: #10634d;
+            --gold: #d4af37;
+            --gold-light: #f3e6b8;
+            --bg-cream: #f4f6f0;
+            --card-bg: #ffffff;
+            --text-dark: #1b2e26;
+            --text-muted: #5a6d65;
+            --border-color: #dce3dc;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            padding-bottom: 85px;
+        }
+
+        /* --- صفحه ورود ماهيانه --- */
+        #login-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(160deg, var(--green-dark), var(--green-mid));
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 380px;
+            border-radius: 20px;
+            padding: 25px 20px;
+            border: 3px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .login-card h2 {
+            color: var(--green-dark);
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+        .login-card p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--green-dark);
+        }
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background: #f9fafb;
+        }
+        .input-group input:focus, .input-group textarea:focus {
+            border-color: var(--green-dark);
+            background: #fff;
+        }
+        .btn-primary {
+            width: 100%;
+            background: var(--green-dark);
+            color: #fff;
+            border: 2px solid var(--gold);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* --- هدر بالاي برنامه --- */
+        header {
+            background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+            color: #fff;
+            padding: 16px 15px 22px;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+            border-bottom-left-radius: 22px;
+            border-bottom-right-radius: 22px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        header .subtitle {
+            color: var(--gold-light);
+            font-size: 12px;
+            margin-top: 2px;
+        }
+        .header-back {
+            position: absolute;
+            right: 15px;
+            top: 18px;
+            background: var(--gold);
+            color: var(--green-dark);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* --- کانتينر صفحات --- */
+        .tab-page {
+            display: none;
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .tab-page.active {
+            display: block;
+        }
+
+        /* --- کارت‌هاي طرح تصوير --- */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(7, 71, 54, 0.08);
+            border: 1px solid var(--border-color);
+        }
+        .section-header {
+            background: linear-gradient(90deg, var(--green-mid), var(--green-dark));
+            color: #fff;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .section-header span.icon-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-body {
+            padding: 14px;
+        }
+
+        /* --- بخش مشخصات مشتري --- */
+        .profile-top {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .avatar-box {
+            text-align: center;
+            min-width: 78px;
+        }
+        .avatar-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            background: #e8efe9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 6px;
+            color: var(--green-dark);
+        }
+        .badge-vip {
+            background: var(--gold-light);
+            color: #7c5c06;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-weight: bold;
+            border: 1px solid var(--gold);
+        }
+        .profile-info {
+            flex: 1;
+        }
+        .profile-info h3 {
+            margin: 0 0 6px;
+            font-size: 17px;
+            color: var(--green-dark);
+        }
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+        .locked-tag {
+            font-size: 10px;
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 1px 5px;
+            border-radius: 4px;
+            margin-right: 4px;
+        }
+        .btn-copy {
+            background: var(--gold-light);
+            border: 1px solid var(--gold);
+            color: var(--green-dark);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- ستاره‌هاي امتياز --- */
+        .stars-row {
+            display: flex;
+            gap: 4px;
+            font-size: 22px;
+            color: #cbd5e1;
+            cursor: pointer;
+        }
+        .stars-row .star.active {
+            color: #f59e0b;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .field-label {
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--green-dark);
+            margin-bottom: 3px;
+            display: block;
+        }
+        .editable-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 13px;
+            background: #fdfdfb;
+        }
+        .readonly-box {
+            background: #f1f5f9;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #334155;
+            border: 1px dashed #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* --- ليست داروخانه‌ها --- */
+        .search-bar {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 2px solid var(--green-dark);
+            font-size: 14px;
+            margin-bottom: 14px;
+            outline: none;
+            background: #fff;
+        }
+        .pharmacy-item {
+            background: #fff;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            border-right: 5px solid var(--green-dark);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        .pharmacy-item h4 {
+            margin: 0 0 4px;
+            font-size: 15px;
+            color: var(--green-dark);
+        }
+        .pharmacy-item p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* --- پيگيري‌ها --- */
+        .followup-card {
+            background: #fffdf5;
+            border: 1px solid var(--gold);
+            border-right: 5px solid #d97706;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        .followup-date {
+            font-weight: bold;
+            color: var(--green-dark);
+            font-size: 13px;
+            background: var(--gold-light);
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        /* --- تب پلنر (? کادر بزرگ) --- */
+        .planner-box {
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+        .planner-box-header {
+            background: linear-gradient(90deg, var(--green-dark), var(--green-mid));
+            color: var(--gold-light);
+            padding: 10px 14px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .planner-box textarea {
+            width: 100%;
+            min-height: 150px;
+            border: none;
+            padding: 12px;
+            font-size: 14px;
+            line-height: 1.7;
+            resize: vertical;
+            outline: none;
+            background: #fdfdfb;
+            color: var(--text-dark);
+        }
+
+        /* --- نوار ناوبري پايين (? تب) --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--green-dark);
+            border-top: 3px solid var(--gold);
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 4px 10px;
+            z-index: 1000;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.2);
+        }
+        .nav-item {
+            background: none;
+            border: none;
+            color: #d1fae5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            gap: 3px;
+            cursor: pointer;
+            flex: 1;
+            opacity: 0.75;
+        }
+        .nav-item .nav-icon {
+            font-size: 19px;
+        }
+        .nav-item.active {
+            color: var(--gold);
+            font-weight: bold;
+            opacity: 1;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: none;
+            z-index: 2000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- صفحه ورود ماهيانه -->
+    <div id="login-screen">
+        <div class="login-card">
+            <h2>ورود به سامانه ويزيت</h2>
+            <p>اطلاعات ورود هر ?? روز يک‌بار نياز به بروزرساني دارد</p>
+            <div class="input-group">
+                <label>نام شرکت پخش</label>
+                <input type="text" id="login-company" placeholder="مثلاً: پخش دارويي ...">
+            </div>
+            <div class="input-group">
+                <label>نام کاربري</label>
+                <input type="text" id="login-user" placeholder="نام کاربري ويزيتور">
+            </div>
+            <div class="input-group">
+                <label>رمز عبور</label>
+                <input type="password" id="login-pass" placeholder="••••••••">
+            </div>
+            <button class="btn-primary" onclick="handleLogin()">ورود به برنامه</button>
+        </div>
+    </div>
+
+    <!-- هدر -->
+    <header>
+        <button class="header-back" id="back-to-list" onclick="switchTab('pharmacies')">?</button>
+        <h1 id="header-title">پلنر شناسنامه مشتري و سوابق ويزيت</h1>
+        <div class="subtitle">Customer Visit Planner</div>
+    </header>
+
+    <!-- تب ?: داشبورد / شناسنامه مشتري -->
+    <div id="tab-dashboard" class="tab-page active">
+        <!-- بخش ?: مشخصات مشتري (اطلاعات مدير قفل است) -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="icon-title">?? مشخصات مشتري <span class="locked-tag">فقط ويرايش مدير</span></span>
+                <span>?</span>
+            </div>
+            <div class="section-body">
+                <div class="profile-top">
+                    <div class="avatar-box">
+                        <div class="avatar-circle">??‍??</div>
+                        <span class="badge-vip">? مشتري ويژه</span>
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="c-name">-</h3>
+                        <div class="info-row">?? فعال در: <strong id="c-pharmacy">-</strong></div>
+                        <div class="info-row">
+                            ?? <span id="c-phone" dir="ltr">-</span>
+                            <button class="btn-copy" onclick="copyText(document.getElementById('c-phone').innerText)">کپي</button>
+                        </div>
+                        <div class="info-row">?? <span id="c-address">-</span></div>
+                    </div>
+                </div>
+                <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 12px 0;">
+                <div class="grid-2">
+                    <div>
+                        <span class="field-label">درجه اهميت (قابل ويرايش)</span>
+                        <div class="stars-row" id="c-stars">
+                            <span class="star" onclick="setRating(1)">?</span>
+                            <span class="star" onclick="setRating(2)">?</span>
+                            <span class="star" onclick="setRating(3)">?</span>
+                            <span class="star" onclick="setRating(4)">?</span>
+                            <span class="star" onclick="setRating(5)">?</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="field-label">نوع ارتباط</span>
+                        <select id="c-contact-type" class="editable-input" onchange="saveCurrentCustomer()">
+                            <option value="حضوري">حضوري</option>
+                            <option value="تلفني">تلفني</option>
+                            <option value="آنلاين">آنلاين</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش ?: اطلاعات افراد کليدي (قفل براي کاربر) -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="icon-title">?? اطلاعات افراد کليدي <span class="locked-tag">فقط ويرايش مدير</span></span>
+                <span>?</span>
+            </div>
+            <div class="section-body">
+                <div class="grid-2">
+                    <div>
+                        <span class="field-label">نام مسئول سفارشات</span>
+                        <div class="readonly-box" id="c-manager-name">-</div>
+                    </div>
+                    <div>
+                        <span class="field-label">شماره تماس مسئول سفارشات</span>
+                        <div class="readonly-box">
+                            <span id="c-manager-phone" dir="ltr">-</span>
+                            <button class="btn-copy" onclick="copyText(document.getElementById('c-manager-phone').innerText)">کپي</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش ?: سبد مصرفي و نياز مشتري -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="icon-title">?? سبد مصرفي و نياز مشتري</span>
+                <span>?</span>
+            </div>
+            <div class="section-body">
+                <div class="input-group">
+                    <label>اقلام مصرفي</label>
+                    <input type="text" id="c-used-items" class="editable-input" onchange="saveCurrentCustomer()" placeholder="مثلاً: مکمل‌هاي ويتاميني، محصولات بهداشتي">
+                </div>
+                <div class="input-group">
+                    <label>اقلام موجود در سبد</label>
+                    <input type="text" id="c-basket-items" class="editable-input" onchange="saveCurrentCustomer()" placeholder="مثلاً: ويتامين D، مولتي‌ويتامين">
+                </div>
+                <div class="input-group" style="margin-bottom:0;">
+                    <label>محصولات پيشنهادي</label>
+                    <input type="text" id="c-suggested-items" class="editable-input" onchange="saveCurrentCustomer()" placeholder="محصولات جديد برند شرکت">
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش ?: حسابداري و شرايط مالي -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="icon-title">?? حسابداري و شرايط مالي</span>
+                <span>?</span>
+            </div>
+            <div class="section-body">
+                <div class="grid-2" style="margin-bottom: 10px;">
+                    <div>
+                        <span class="field-label">نوع پرداخت</span>
+                        <input type="text" id="c-payment-type" class="editable-input" onchange="saveCurrentCustomer()" placeholder="نقدي / چکي">
+                    </div>
+                    <div>
+                        <span class="field-label">تاريخ اولين فاکتور (شمسي)</span>
+                        <input type="text" id="c-first-invoice" class="editable-input" onchange="saveCurrentCustomer()" placeholder="1404/01/10" dir="ltr">
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-bottom: 10px;">
+                    <div>
+                        <span class="field-label">مانده حساب (تومان)</span>
+                        <input type="text" id="c-balance" class="editable-input" onchange="saveCurrentCustomer()" placeholder="-??,???,???">
+                    </div>
+                    <div>
+                        <span class="field-label">شرايط تسويه</span>
+                        <input type="text" id="c-settlement" class="editable-input" onchange="saveCurrentCustomer()" placeholder="ماهانه / ?? روزه">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <span class="field-label">نام مسئول مالي / حسابدار</span>
+                        <input type="text" id="c-acc-name" class="editable-input" onchange="saveCurrentCustomer()" placeholder="آقاي حسيني">
+                    </div>
+                    <div>
+                        <span class="field-label">شماره حسابدار</span>
+                        <div style="display:flex; gap:4px;">
+                            <input type="text" id="c-acc-phone" class="editable-input" onchange="saveCurrentCustomer()" dir="ltr" placeholder="0911...">
+                            <button class="btn-copy" onclick="copyText(document.getElementById('c-acc-phone').value)">کپي</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش ?: سوابق ويزيت و يادداشت / پيگيري بعدي (خودکار به تب پيگيري‌ها مي‌رود) -->
+        <div class="section-card">
+            <div class="section-header" onclick="toggleSection(this)">
+                <span class="icon-title">?? يادداشت‌ها و پيگيري بعدي</span>
+                <span>?</span>
+            </div>
+            <div class="section-body">
+                <div class="grid-2" style="margin-bottom: 10px;">
+                    <div>
+                        <span class="field-label">آخرين تاريخ ويزيت (شمسي)</span>
+                        <input type="text" id="c-last-visit" class="editable-input" onchange="saveCurrentCustomer()" placeholder="1404/01/25" dir="ltr">
+                    </div>
+                    <div>
+                        <span class="field-label">نتيجه ويزيت</span>
+                        <input type="text" id="c-visit-result" class="editable-input" onchange="saveCurrentCustomer()" placeholder="توافق نهايي">
+                    </div>
+                </div>
+                <hr style="border: 0; border-top: 1px dashed #cbd5e1; margin: 12px 0;">
+                <div class="input-group">
+                    <label>?? تاريخ پيگيري بعدي (شمسي: مثلا 1404/02/10)</label>
+                    <input type="text" id="c-followup-date" class="editable-input" onchange="saveCurrentCustomer()" placeholder="YYYY/MM/DD" dir="ltr">
+                    <small style="color: var(--green-mid); font-size: 11px;">با وارد کردن اين تاريخ، پيگيري به صورت خودکار و به ترتيب نزديک‌ترين تاريخ در تب «پيگيري‌ها» ثبت مي‌شود.</small>
+                </div>
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>توضيحات پيگيري بعدي</label>
+                    <textarea id="c-followup-note" class="editable-input" rows="2" onchange="saveCurrentCustomer()" placeholder="مثلاً: بررسي وضعيت سفارش و پيگيري چک..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تب ?: ليست داروخانه‌ها -->
+    <div id="tab-pharmacies" class="tab-page">
+        <input type="text" id="pharmacy-search" class="search-bar" placeholder="?? جستجو در نام داروخانه يا نام مشتري..." oninput="renderPharmacies()">
+        <div id="pharmacies-list"></div>
+    </div>
+
+    <!-- تب ?: پيگيري‌ها (مرتب‌شده از نزديک‌ترين تاريخ به دورترين) -->
+    <div id="tab-followups" class="tab-page">
+        <div class="section-card">
+            <div class="section-body" style="background: var(--gold-light); font-size: 13px; color: var(--green-dark);">
+                اين ليست به صورت خودکار از تاريخ‌هاي ثبت‌شده در صفحه ويزيت مشتريان ساخته شده و از <strong>نزديک‌ترين تاريخ به دورترين تاريخ</strong> مرتب شده است.
+            </div>
+        </div>
+        <div id="followups-list"></div>
+    </div>
+
+    <!-- تب ?: پلنر (? کادر متني بزرگ) -->
+    <div id="tab-planner" class="tab-page">
+        <div class="planner-box">
+            <div class="planner-box-header">?? سهميه</div>
+            <textarea id="planner-quota" oninput="savePlanner()" placeholder="توضيحات و يادداشت‌هاي مربوط به سهميه را اينجا بنويسيد..."></textarea>
+        </div>
+        <div class="planner-box">
+            <div class="planner-box-header">? تاکيدي روز</div>
+            <textarea id="planner-daily" oninput="savePlanner()" placeholder="موارد و اقلام تاکيدي روز را اينجا بنويسيد..."></textarea>
+        </div>
+        <div class="planner-box">
+            <div class="planner-box-header">?? افزايش قيمتي‌ها</div>
+            <textarea id="planner-price" oninput="savePlanner()" placeholder="ليست و توضيحات اقلام داراي افزايش قيمت..."></textarea>
+        </div>
+        <div class="planner-box">
+            <div class="planner-box-header">?? پيمنت بالا</div>
+            <textarea id="planner-payment" oninput="savePlanner()" placeholder="مشتريان و شرايط پيمنت بالا را اينجا يادداشت کنيد..."></textarea>
+        </div>
+    </div>
+
+    <!-- تب ?: تنظيمات -->
+    <div id="tab-settings" class="tab-page">
+        <div class="section-card">
+            <div class="section-header"><span>?? اطلاعات حساب کاربري</span></div>
+            <div class="section-body">
+                <p><strong>شرکت پخش:</strong> <span id="set-company">-</span></p>
+                <p><strong>نام کاربري:</strong> <span id="set-user">-</span></p>
+                <p><strong>تاريخ ورود اخير:</strong> <span id="set-date">-</span></p>
+                <hr style="border:0; border-top:1px solid #e2e8f0; margin:14px 0;">
+                <button class="btn-primary" style="background:#b91c1c; border-color:#fca5a5;" onclick="confirmLogout()">خروج از حساب کاربري</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نوار ناوبري پايين -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('dashboard')" id="nav-dashboard">
+            <span class="nav-icon">??</span>
+            <span>داشبورد</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('pharmacies')" id="nav-pharmacies">
+            <span class="nav-icon">??</span>
+            <span>داروخانه‌ها</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('followups')" id="nav-followups">
+            <span class="nav-icon">??</span>
+            <span>پيگيري‌ها</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('planner')" id="nav-planner">
+            <span class="nav-icon">??</span>
+            <span>پلنر</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('settings')" id="nav-settings">
+            <span class="nav-icon">??</span>
+            <span>تنظيمات</span>
+        </button>
+    </nav>
+
+    <div class="toast" id="toast">کپي شد!</div>
+
+    <script>
+        // --- داده‌هاي اوليه نمونه (در نسخه نهايي تا ??? مشتري از سرور/فايل مدير بارگذاري مي‌شود) ---
+        const DEFAULT_CUSTOMERS = [
+            {
+                id: 1,
+                name: "آقاي محمد رضايي",
+                pharmacy: "داروخانه سلامت",
+                phone: "09123456789",
+                address: "تهران، خيابان انقلاب، پلاک ???",
+                managerName: "خانم احمدي",
+                managerPhone: "09198765432",
+                rating: 4,
+                contactType: "حضوري",
+                usedItems: "مکمل‌هاي ويتاميني، محصولات بهداشتي",
+                basketItems: "ويتامين D، مولتي‌ويتامين",
+                suggestedItems: "محصولات جديد برند شرکت",
+                paymentType: "نقدي",
+                firstInvoice: "1404/01/10",
+                balance: "-12,500,000",
+                settlement: "ماهانه",
+                accName: "آقاي حسيني",
+                accPhone: "09111223344",
+                lastVisit: "1404/01/25",
+                visitResult: "توافق نهايي",
+                followupDate: "1404/02/10",
+                followupNote: "بررسي وضعيت سفارش"
+            },
+            {
+                id: 2,
+                name: "دکتر سارا کريمي",
+                pharmacy: "داروخانه ابن‌سينا",
+                phone: "09131112233",
+                address: "کرمان، بلوار جمهوري، نبش کوچه ?",
+                managerName: "آقاي مرادي",
+                managerPhone: "09139998877",
+                rating: 5,
+                contactType: "تلفني",
+                usedItems: "محصولات پوست و مو",
+                basketItems: "ضدآفتاب، کرم آبرسان",
+                suggestedItems: "سرم ويتامين C",
+                paymentType: "چکي",
+                firstInvoice: "1403/11/20",
+                balance: "0",
+                settlement: "?? روزه",
+                accName: "خانم ناصري",
+                accPhone: "09134445566",
+                lastVisit: "1404/01/28",
+                visitResult: "ثبت سفارش انجام شد",
+                followupDate: "1404/02/03",
+                followupNote: "پيگيري تحويل بار"
+            },
+            {
+                id: 3,
+                name: "آقاي علي‌رضا اميري",
+                pharmacy: "داروخانه پاستور",
+                phone: "09127778899",
+                address: "اصفهان، خيابان چهارباغ بالا",
+                managerName: "آقاي شريفي",
+                managerPhone: "09123334455",
+                rating: 3,
+                contactType: "حضوري",
+                usedItems: "شيرخشک و مکمل کودک",
+                basketItems: "مولتي‌ويتامين کودک",
+                suggestedItems: "شربت اشتهاآور",
+                paymentType: "نقدي",
+                firstInvoice: "1404/01/05",
+                balance: "-3,200,000",
+                settlement: "ماهانه",
+                accName: "آقاي رضواني",
+                accPhone: "09125556677",
+                lastVisit: "1404/01/20",
+                visitResult: "نياز به پيگيري مجدد",
+                followupDate: "1404/02/20",
+                followupNote: "ارائه ليست قيمت جديد"
+            }
+        ];
+
+        let customers = [];
+        let currentCustomerId = 1;
+        let currentUserKey = "default";
+
+        // --- بررسي ورود ماهيانه (?? روز) ---
+        function checkAuth() {
+            const auth = JSON.parse(localStorage.getItem('app_auth') || 'null');
+            if (auth && auth.timestamp) {
+                const daysPassed = (Date.now() - auth.timestamp) / (1000 * 60 * 60 * 24);
+                if (daysPassed < 30) {
+                    currentUserKey = auth.user;
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('set-company').innerText = auth.company;
+                    document.getElementById('set-user').innerText = auth.user;
+                    document.getElementById('set-date').innerText = new Date(auth.timestamp).toLocaleDateString('fa-IR');
+                    loadUserData();
+                    return;
+                }
+            }
+            document.getElementById('login-screen').style.display = 'flex';
+        }
+
+        function handleLogin() {
+            const company = document.getElementById('login-company').value.trim();
+            const user = document.getElementById('login-user').value.trim();
+            const pass = document.getElementById('login-pass').value.trim();
+            if (!company || !user || !pass) {
+                alert('لطفاً هر سه فيلد شرکت پخش، نام کاربري و رمز عبور را وارد کنيد.');
+                return;
+            }
+            const authData = { company, user, timestamp: Date.now() };
+            localStorage.setItem('app_auth', JSON.stringify(authData));
+            checkAuth();
+        }
+
+        function confirmLogout() {
+            if (confirm('آيا مطمئن هستيد که مي‌خواهيد از برنامه خارج شويد؟')) {
+                localStorage.removeItem('app_auth');
+                location.reload();
+            }
+        }
+
+        // --- جلوگيري از خروج ناگهاني با دکمه بازگشت گوشي ---
+        window.history.pushState(null, null, window.location.href);
+        window.onpopstate = function () {
+            if (confirm('مطمئن هستيد که مي‌خواهيد از برنامه خارج شويد؟')) {
+                window.history.back();
+            } else {
+                window.history.pushState(null, null, window.location.href);
+            }
+        };
+
+        // --- بارگذاري و ذخيره اطلاعات مستقل هر کاربر ---
+        function loadUserData() {
+            const saved = localStorage.getItem('customers_' + currentUserKey);
+            customers = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_CUSTOMERS));
+            loadCustomerToDashboard(customers[0].id);
+            renderPharmacies();
+            renderFollowups();
+            loadPlanner();
+        }
+
+        function persistCustomers() {
+            localStorage.setItem('customers_' + currentUserKey, JSON.stringify(customers));
+        }
+
+        // --- نمايش مشتري در داشبورد ---
+        function loadCustomerToDashboard(id) {
+            currentCustomerId = id;
+            const c = customers.find(item => item.id === id);
+            if (!c) return;
+
+            document.getElementById('c-name').innerText = c.name;
+            document.getElementById('c-pharmacy').innerText = c.pharmacy;
+            document.getElementById('c-phone').innerText = c.phone;
+            document.getElementById('c-address').innerText = c.address;
+            document.getElementById('c-manager-name').innerText = c.managerName;
+            document.getElementById('c-manager-phone').innerText = c.managerPhone;
+
+            updateStarsUI(c.rating || 0);
+            document.getElementById('c-contact-type').value = c.contactType || "حضوري";
+            document.getElementById('c-used-items').value = c.usedItems || "";
+            document.getElementById('c-basket-items').value = c.basketItems || "";
+            document.getElementById('c-suggested-items').value = c.suggestedItems || "";
+            document.getElementById('c-payment-type').value = c.paymentType || "";
+            document.getElementById('c-first-invoice').value = c.firstInvoice || "";
+            document.getElementById('c-balance').value = c.balance || "";
+            document.getElementById('c-settlement').value = c.settlement || "";
+            document.getElementById('c-acc-name').value = c.accName || "";
+            document.getElementById('c-acc-phone').value = c.accPhone || "";
+            document.getElementById('c-last-visit').value = c.lastVisit || "";
+            document.getElementById('c-visit-result').value = c.visitResult || "";
+            document.getElementById('c-followup-date').value = c.followupDate || "";
+            document.getElementById('c-followup-note').value = c.followupNote || "";
+        }
+
+        function saveCurrentCustomer() {
+            const c = customers.find(item => item.id === currentCustomerId);
+            if (!c) return;
+            c.contactType = document.getElementById('c-contact-type').value;
+            c.usedItems = document.getElementById('c-used-items').value;
+            c.basketItems = document.getElementById('c-basket-items').value;
+            c.suggestedItems = document.getElementById('c-suggested-items').value;
+            c.paymentType = document.getElementById('c-payment-type').value;
+            c.firstInvoice = document.getElementById('c-first-invoice').value;
+            c.balance = document.getElementById('c-balance').value;
+            c.settlement = document.getElementById('c-settlement').value;
+            c.accName = document.getElementById('c-acc-name').value;
+            c.accPhone = document.getElementById('c-acc-phone').value;
+            c.lastVisit = document.getElementById('c-last-visit').value;
+            c.visitResult = document.getElementById('c-visit-result').value;
+            c.followupDate = document.getElementById('c-followup-date').value.trim();
+            c.followupNote = document.getElementById('c-followup-note').value;
+
+            persistCustomers();
+            renderFollowups(); // آپديت خودکار تب پيگيري‌ها
+            showToast('ذخيره شد');
+        }
+
+        function setRating(val) {
+            const c = customers.find(item => item.id === currentCustomerId);
+            if (c) {
+                c.rating = val;
+                updateStarsUI(val);
+                persistCustomers();
+            }
+        }
+
+        function updateStarsUI(val) {
+            const stars = document.querySelectorAll('#c-stars .star');
+            stars.forEach((s, i) => {
+                s.classList.toggle('active', i < val);
+            });
+        }
+
+        // --- ليست داروخانه‌ها (مرتب‌سازي الفباي فارسي + جستجو) ---
+        function renderPharmacies() {
+            const query = (document.getElementById('pharmacy-search').value || '').trim();
+            const container = document.getElementById('pharmacies-list');
+
+            const filtered = customers
+                .filter(c => c.pharmacy.includes(query) || c.name.includes(query))
+                .sort((a, b) => a.pharmacy.localeCompare(b.pharmacy, 'fa'));
+
+            container.innerHTML = filtered.length ? '' : '<p style="text-align:center; color:#64748b;">موردي يافت نشد.</p>';
+            filtered.forEach(c => {
+                const div = document.createElement('div');
+                div.className = 'pharmacy-item';
+                div.onclick = () => {
+                    loadCustomerToDashboard(c.id);
+                    switchTab('dashboard');
+                };
+                div.innerHTML = `
+                    <div>
+                        <h4>${c.pharmacy}</h4>
+                        <p>?? ${c.name} | ?? ${c.address}</p>
+                    </div>
+                    <span style="color:var(--gold); font-size:20px;">?</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // --- تب پيگيري‌ها (خودکار و مرتب از نزديک‌ترين به دورترين تاريخ) ---
+        function renderFollowups() {
+            const container = document.getElementById('followups-list');
+            const items = customers
+                .filter(c => c.followupDate && c.followupDate.trim() !== '')
+                .sort((a, b) => a.followupDate.localeCompare(b.followupDate));
+
+            if (!items.length) {
+                container.innerHTML = '<p style="text-align:center; color:#64748b; margin-top:30px;">هيچ پيگيري ثبت‌شده‌اي وجود ندارد.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            items.forEach(c => {
+                const card = document.createElement('div');
+                card.className = 'followup-card';
+                card.onclick = () => {
+                    loadCustomerToDashboard(c.id);
+                    switchTab('dashboard');
+                };
+                card.style.cursor = 'pointer';
+                card.innerHTML = `
+                    <div class="followup-date">?? تاريخ پيگيري: ${c.followupDate}</div>
+                    <h4 style="margin:4px 0; color:var(--green-dark);">${c.pharmacy} (${c.name})</h4>
+                    <p style="margin:4px 0 0; font-size:13px; color:#334155;">${c.followupNote || 'بدون يادداشت'}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // --- تب پلنر (? کادر متني بزرگ) ---
+        function loadPlanner() {
+            const saved = JSON.parse(localStorage.getItem('planner_' + currentUserKey) || '{}');
+            document.getElementById('planner-quota').value = saved.quota || '';
+            document.getElementById('planner-daily').value = saved.daily || '';
+            document.getElementById('planner-price').value = saved.price || '';
+            document.getElementById('planner-payment').value = saved.payment || '';
+        }
+
+        function savePlanner() {
+            const data = {
+                quota: document.getElementById('planner-quota').value,
+                daily: document.getElementById('planner-daily').value,
+                price: document.getElementById('planner-price').value,
+                payment: document.getElementById('planner-payment').value
+            };
+            localStorage.setItem('planner_' + currentUserKey, JSON.stringify(data));
+        }
+
+        // --- ابزارهاي کمکي ---
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+            document.getElementById('tab-' + tabName).classList.add('active');
+            document.getElementById('nav-' + tabName).classList.add('active');
+
+            const titles = {
+                dashboard: 'پلنر شناسنامه مشتري و سوابق ويزيت',
+                pharmacies: 'ليست داروخانه‌ها (به ترتيب الفبا)',
+                followups: 'پيگيري‌هاي بعدي',
+                planner: 'پلنر يادداشت‌ها',
+                settings: 'تنظيمات و حساب کاربري'
+            };
+            document.getElementById('header-title').innerText = titles[tabName];
+            document.getElementById('back-to-list').style.display = tabName === 'dashboard' ? 'block' : 'none';
+            window.scrollTo(0, 0);
+        }
+
+        function toggleSection(headerEl) {
+            const body = headerEl.nextElementSibling;
+            body.style.display = body.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => showToast('شماره کپي شد!'));
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 1500);
+        }
+
+        checkAuth();
+    </script>
+</body>
+</html
